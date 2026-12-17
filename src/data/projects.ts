@@ -4,6 +4,7 @@ export type ProjectSlug =
   | 'avance-trainer'
   | 'pedro-porto-design'
   | 'inkaboxe'
+  | 'jm-calcados'
 
 export type ProjectLink = {
   kind: 'site' | 'play-store' | 'app-store'
@@ -99,6 +100,29 @@ export const projects: readonly Project[] = [
           webm: 'projects/inkaboxe/video-en.webm',
           mp4: 'projects/inkaboxe/video-en.mp4',
           poster: 'projects/inkaboxe/poster-en.jpg',
+        },
+      },
+    },
+  },
+  {
+    slug: 'jm-calcados',
+    name: 'JM Calçados',
+    tags: ['Next.js', 'React 19', 'TypeScript', 'Tailwind', 'shadcn/ui', 'Firebase'],
+    // O catálogo é público; o sistema interno, não.
+    links: [{ kind: 'site', href: 'https://jm-atacado.lgnk.com.br' }],
+    // Gerado por `node scripts/render-video.mjs jm-calcados` a partir de video/jm-calcados/.
+    media: {
+      type: 'video',
+      sources: {
+        'pt-BR': {
+          webm: 'projects/jm-calcados/video-pt.webm',
+          mp4: 'projects/jm-calcados/video-pt.mp4',
+          poster: 'projects/jm-calcados/poster-pt.jpg',
+        },
+        'en-US': {
+          webm: 'projects/jm-calcados/video-en.webm',
+          mp4: 'projects/jm-calcados/video-en.mp4',
+          poster: 'projects/jm-calcados/poster-en.jpg',
         },
       },
     },

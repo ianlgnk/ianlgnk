@@ -8,11 +8,12 @@ import { projects } from './projects'
 const bySlug = (slug: string) => projects.find((p) => p.slug === slug)
 
 describe('projects', () => {
-  it('lists the three projects in the order Ian chose, without Netracker or Beerpass', () => {
+  it('lists the four projects in the order Ian chose, without Netracker or Beerpass', () => {
     expect(projects.map((p) => p.slug)).toEqual([
       'avance-trainer',
       'pedro-porto-design',
       'inkaboxe',
+      'jm-calcados',
     ])
     expect(projects.some((p) => (p.slug as string) === 'netracker')).toBe(false)
     expect(JSON.stringify(projects)).not.toMatch(/beerpass/i)
@@ -37,13 +38,17 @@ describe('projects', () => {
     ])
   })
 
+  it('links JM Calçados to its public catalog (the internal system stays private)', () => {
+    expect(bySlug('jm-calcados')?.links).toEqual([{ kind: 'site', href: 'https://jm-atacado.lgnk.com.br' }])
+  })
+
   it('marks InkaBoxe as private with no links', () => {
     const inkaboxe = bySlug('inkaboxe')
     expect(inkaboxe?.isPrivate).toBe(true)
     expect(inkaboxe?.links).toEqual([])
   })
 
-  it('uses https links; all three projects have real media', () => {
+  it('uses https links; all four projects have real media', () => {
     for (const p of projects) {
       for (const l of p.links) expect(l.href.startsWith('https://')).toBe(true)
     }
@@ -51,6 +56,7 @@ describe('projects', () => {
       'avance-trainer',
       'pedro-porto-design',
       'inkaboxe',
+      'jm-calcados',
     ])
   })
 
@@ -58,6 +64,7 @@ describe('projects', () => {
     ['avance-trainer', 'avance'],
     ['pedro-porto-design', 'pedro-porto'],
     ['inkaboxe', 'inkaboxe'],
+    ['jm-calcados', 'jm-calcados'],
   ])('gives %s a presentation video per locale, with files in public/', (slug, dir) => {
     const media = bySlug(slug)?.media
     expect(media?.type).toBe('video')

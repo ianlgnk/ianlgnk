@@ -99,6 +99,11 @@ export const messages: Record<Locale, Messages> = {
           description:
             'Sistema completo de reconhecimento facial: uma API local em Python roda no próprio tablet para cadastro e verificação sem depender de cloud, e uma SPA de gestão em React, instalável como PWA no tablet, também faz o reconhecimento. Backend em Cloud Functions.',
         },
+        'jm-calcados': {
+          short: 'Catálogo + sistema',
+          description:
+            'Catálogo de atacado de uma fábrica de calçados de Nova Serrana: o lojista escolhe os modelos e as grades fechadas de cada cor, e o pedido sai pronto no WhatsApp do vendedor, cada um com o seu link. Junto, o sistema interno da fábrica, com login e permissão por função: vendas, conferência do financeiro, comissões, fornecedores, pagamento de funcionários e a fila de entregas do motorista. Catálogo estático em Next.js; sistema em React com Firebase.',
+        },
       },
     },
     contact: {
@@ -167,6 +172,11 @@ export const messages: Record<Locale, Messages> = {
           short: 'Face recognition',
           description:
             'A complete face recognition system: a local Python API runs on the tablet itself for enrollment and verification without relying on the cloud, and a React management SPA, installable as a PWA on the tablet, also performs the recognition. Cloud Functions backend.',
+        },
+        'jm-calcados': {
+          short: 'Catalog + system',
+          description:
+            "Wholesale catalog for a footwear factory in Nova Serrana, Brazil: retailers pick models and closed size runs for each color, and the order goes out ready on the sales rep's WhatsApp, each rep with their own link. Alongside it, the factory's internal system, with login and role-based permissions: sales, finance checks, commissions, suppliers, staff payroll and the driver's delivery queue. Static catalog in Next.js; system in React with Firebase.",
         },
       },
     },

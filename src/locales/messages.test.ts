@@ -42,10 +42,11 @@ describe('messages', () => {
     }
   })
 
-  it('has copy for all three projects', () => {
+  it('has copy for all four projects', () => {
     expect(Object.keys(messages['en-US'].projects.items).sort()).toEqual([
       'avance-trainer',
       'inkaboxe',
+      'jm-calcados',
       'pedro-porto-design',
     ])
   })
