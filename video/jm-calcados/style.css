@@ -1,0 +1,356 @@
+/* Archivo (a mesma do sistema da JM), com eixo de largura para os títulos condensados. */
+@font-face {
+  font-family: 'Archivo';
+  src: url('./fonts/archivo-latin-wdth-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: block;
+}
+
+/* Paleta do sistema: papel quente, casca verde-garrafa, verde de ação e o dourado do logo. */
+:root {
+  --paper: #f7f5ef;
+  --ink: #17231d;
+  --muted: #5d6b63;
+  --casca: #143a2b;
+  --green: #17704a;
+  --gold: #d4aa3c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  width: 1280px;
+  height: 800px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: 'Archivo', system-ui, sans-serif;
+  background:
+    radial-gradient(60% 70% at 80% 55%, rgb(23 112 74 / 0.1), transparent 70%),
+    radial-gradient(40% 50% at 8% 8%, rgb(212 170 60 / 0.09), transparent 70%),
+    var(--paper);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+/* Texto à esquerda, telas à direita */
+.copy {
+  position: absolute;
+  left: 80px;
+  top: 50%;
+  width: 400px;
+  transform: translateY(-50%);
+}
+
+/* Marcador dourado, como o do módulo atual no sistema */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--casca);
+  font-size: 18px;
+  font-weight: 700;
+  font-stretch: 85%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kicker::before {
+  content: '';
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--gold);
+}
+
+.title {
+  margin-top: 18px;
+  font-size: 54px;
+  font-weight: 800;
+  font-stretch: 78%;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.title em {
+  font-style: normal;
+  color: var(--green);
+}
+
+.note {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.phones {
+  position: absolute;
+  right: 70px;
+  top: 74px; /* (800 - 652) / 2: sem transform, que o motion anima */
+  display: flex;
+  gap: 28px;
+}
+
+.phone {
+  width: 300px;
+  height: 652px;
+  padding: 9px;
+  border-radius: 50px;
+  background: linear-gradient(160deg, #3c4a43, #141c18 45%, #2f3b35);
+  box-shadow:
+    0 0 0 1px rgb(23 35 29 / 0.2),
+    0 40px 80px rgb(23 35 29 / 0.28),
+    0 0 120px rgb(23 112 74 / 0.12);
+}
+
+.phone-view {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 41px;
+  background: var(--paper);
+}
+
+.phone-view > img {
+  display: block;
+  width: 100%;
+}
+
+/* Celular do motorista por cima da tela de entregas */
+.phone.mini {
+  position: absolute;
+  left: 1000px;
+  top: 270px;
+  width: 220px;
+  height: 478px;
+  padding: 7px;
+  border-radius: 38px;
+  opacity: 0;
+}
+
+.phone.mini .phone-view {
+  border-radius: 31px;
+}
+
+/* Conversa do pedido */
+.chat {
+  display: flex;
+  flex-direction: column;
+  background: #ece5dc;
+  font-family: system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+}
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 38px 16px 12px;
+  background: #fbfaf7;
+  border-bottom: 1px solid rgb(23 35 29 / 0.08);
+}
+
+.chat-head img {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+}
+
+.chat-head b {
+  display: block;
+  font-size: 14px;
+}
+
+.chat-head small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.chat-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 12px 10px;
+}
+
+.bubble {
+  position: relative;
+  align-self: flex-end;
+  width: 236px;
+  padding: 8px 10px 18px;
+  border-radius: 10px 2px 10px 10px;
+  background: #d8f5cf;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.1);
+  font-size: 10.5px;
+  line-height: 1.38;
+  opacity: 0;
+}
+
+.bubble u {
+  color: #1d5fa8;
+  text-decoration: none;
+}
+
+.bubble .gap {
+  margin-top: 7px;
+}
+
+.bubble .time {
+  position: absolute;
+  right: 8px;
+  bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #5b7b88;
+  font-size: 9px;
+}
+
+.bubble .time svg {
+  color: #2e9ad8;
+}
+
+.chat-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 22px;
+}
+
+.chat-input span {
+  flex: 1;
+  height: 34px;
+  border-radius: 999px;
+  background: #fbfaf7;
+}
+
+.chat-input i {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--green);
+}
+
+/* Cena central (abertura e fecho) */
+.center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.center .logo {
+  width: 132px;
+  height: 132px;
+  border-radius: 30px;
+  box-shadow:
+    0 0 0 1px rgb(212 170 60 / 0.4),
+    0 30px 60px rgb(20 58 43 / 0.28);
+}
+
+.center .title {
+  max-width: 980px;
+  margin-top: 30px;
+  font-size: 68px;
+}
+
+.center .title em {
+  white-space: nowrap;
+}
+
+.url {
+  margin-top: 22px;
+  color: var(--green);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.stack {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+/* Janela de navegador com as telas de desktop */
+.browser {
+  position: absolute;
+  right: 56px;
+  top: 161px; /* (800 - 478) / 2 */
+  width: 704px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px rgb(23 35 29 / 0.16),
+    0 40px 90px rgb(23 35 29 / 0.24),
+    0 0 140px rgb(23 112 74 / 0.12);
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  background: #ece9e0;
+  border-bottom: 1px solid rgb(23 35 29 / 0.12);
+}
+
+.browser-bar i {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: rgb(23 35 29 / 0.22);
+}
+
+.browser-bar span {
+  margin-left: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* 704 × 440: proporção 16:10 das capturas */
+.browser-view {
+  position: relative;
+  height: 440px;
+  overflow: hidden;
+}
+
+.browser-view img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+}
+
+/* Telas que entram por cima da anterior */
+.browser-view .over {
+  opacity: 0;
+}
+
+/* Conferir: aproxima a ficha do pedido aberto, à direita da lista */
+#conferir .browser-view img:not(.over) {
+  transform-origin: 72% 20%;
+}
